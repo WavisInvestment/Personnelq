@@ -22,7 +22,7 @@ export function SiteFooter() {
             </li>
             <li>
               <a href="#plans" className="text-ink-muted hover:text-ink">
-                Free vs full
+                Free vs Full
               </a>
             </li>
           </ul>
@@ -56,7 +56,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-line">
         <p className="mx-auto max-w-6xl px-5 py-5 text-[13px] text-ink-muted sm:px-8">
-          &copy; <span suppressHydrationWarning>{new Date().getFullYear()}</span> Personnelq. All rights reserved.
+          &copy; <span suppressHydrationWarning>{new Date().getFullYear()}</span> PersonnelQ. All rights reserved.
         </p>
       </div>
     </footer>

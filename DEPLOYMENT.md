@@ -74,7 +74,7 @@ Check it:
 
 ```bash
 docker compose --env-file .env.production -f docker-compose.prod.yml ps          # all should be "healthy"/running
-docker compose --env-file .env.production -f docker-compose.prod.yml logs -f api # look for "Personnelq API running"
+docker compose --env-file .env.production -f docker-compose.prod.yml logs -f api # look for "PersonnelQ API running"
 curl https://app.example.com/api/health
 ```
 

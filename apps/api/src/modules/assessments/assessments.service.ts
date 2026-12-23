@@ -13,7 +13,6 @@ import { PrismaService } from "../../database/prisma.service";
 import { claudeApiKey } from "../insights/claude-config";
 import {
   parseStoredInsights,
-  parseStoredSnapshot,
 } from "../insights/insights.schema";
 import { ESTIMATED_MINUTES } from "./catalog/core-assessments";
 import { TRAITS, Trait } from "./catalog/ocean-items";
@@ -1096,7 +1095,7 @@ export class AssessmentsService {
       previous_result_id: result.previous_result_id,
       completed_at: result.submission.completed_at,
       duration_seconds: result.submission.duration_seconds,
-      // The snapshot is a preview: it comes with a short written analysis and a class, not the dimension-by-dimension reading.
+      // The snapshot is a preview: it comes with a class only, no written insights or dimension-by-dimension reading.
       is_preview: isPreview,
       // Set when this result was taken for a company, which can therefore see it.
       company: result.organization?.name ?? null,
@@ -1109,15 +1108,13 @@ export class AssessmentsService {
       overall_score: result.overall_score,
       percentile: result.percentile,
       // Written insights exist only for the full assessment. "available" says whether they can be generated now.
-      insights: isPreview
-        ? parseStoredSnapshot(result.ai_interpretation)
-        : parseStoredInsights(result.ai_interpretation),
+      insights: isPreview ? null : parseStoredInsights(result.ai_interpretation),
       insights_generated_at: result.ai_generated_at,
-      insights_available: !custom && claudeApiKey(this.config) !== null,
+      insights_available: !isPreview && !custom && claudeApiKey(this.config) !== null,
       disclaimer: isPreview
         ? null
         : custom
-          ? "This is a company assessment written by your organisation. It is not an official Personnelq assessment and isn’t comparable with other organisations’ assessments."
+          ? "This is a company assessment written by your organisation. It is not an official PersonnelQ assessment and isn’t comparable with other organisations’ assessments."
           : RESULT_DISCLAIMER,
       retake: retake
         ? { available: retake.allowed, available_at: retake.available_at }

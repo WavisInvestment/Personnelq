@@ -20,15 +20,12 @@ const fullResult = async (user, full) => { await grantPaid(user, full.id); retur
 
     const view0 = await call('GET', `/results/${resultA.id}`, a.token);
     check('a fresh full result has no insights yet, and says they can be generated', view0.body.insights === null && view0.body.insights_available === true);
-    check('the snapshot offers its short analysis', (await call('GET', `/results/${snapResult.id}`, a.token)).body.insights_available === true);
+    check('the snapshot offers no written analysis', (await call('GET', `/results/${snapResult.id}`, a.token)).body.insights_available === false);
 
     check('someone else cannot generate insights for my result (404)', (await insights(b.token, resultA.id)).status === 404);
     check('...and Claude has not been contacted before anyone asks', (await claudeCalls()) === 0);
     const preview = await insights(a.token, snapResult.id);
-    check('the free snapshot gets a short analysis: three sections only, no dimension-by-dimension breakdown', preview.status === 200 && Object.keys(preview.body.insights).join() === 'personality,strengths,recommendations');
-    const snapSent = (await fake('claude', '/__control/calls')).last.body;
-    check('...written from a prompt that never names the framework, and carries the class', !/Big Five|OCEAN/i.test(JSON.stringify(snapSent).replace(/never use the words[^.]*\./gi, '')) && /profile class is "The [A-Z][a-z]+"/.test(snapSent.messages[0].content));
-    check('...and asking again returns the same analysis without another call', (await insights(a.token, snapResult.id)).status === 200 && (await claudeCalls()) === 1);
+    check('the free snapshot cannot generate insights, and Claude is not called', preview.status === 400 && (await claudeCalls()) === 0);
     await fake('claude', '/__control/reset', 'POST');
 
     const gen = await insights(a.token, resultA.id);

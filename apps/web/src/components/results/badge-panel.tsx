@@ -17,13 +17,19 @@ const EXPIRY_OPTIONS: { value: string; label: string }[] = [
 
 function Toggle({ label, hint, checked, onChange }: { label: string; hint: string; checked: boolean; onChange: (v: boolean) => void }) {
   return (
-    <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-line px-4 py-3 hover:bg-paper-soft">
-      <input type="checkbox" className="mt-1 h-4 w-4 accent-brand-700" checked={checked} onChange={(e) => onChange(e.target.checked)} />
-      <span>
-        <span className="block text-[15px] font-medium">{label}</span>
-        <span className="block text-sm text-ink-muted">{hint}</span>
-      </span>
-    </label>
+    <li>
+      <label className="flex cursor-pointer items-center justify-between gap-4 py-3.5">
+        <span className="min-w-0">
+          <span className="block text-[15px] font-medium">{label}</span>
+          <span className="block text-sm text-ink-muted">{hint}</span>
+        </span>
+        <input type="checkbox" role="switch" className="peer sr-only" checked={checked} onChange={(e) => onChange(e.target.checked)} />
+        <span
+          aria-hidden="true"
+          className="relative h-6 w-11 shrink-0 rounded-full bg-line-strong transition-colors after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition-transform peer-checked:bg-brand-700 peer-checked:after:translate-x-5 peer-focus-visible:ring-2 peer-focus-visible:ring-brand-500 peer-focus-visible:ring-offset-2"
+        />
+      </label>
+    </li>
   );
 }
 
@@ -228,12 +234,12 @@ export function BadgePanel({ resultId, firstName }: { resultId: string; firstNam
 
           <fieldset>
             <legend className="text-sm font-medium">What people can see</legend>
-            <div className="mt-2 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <ul className="mt-1 divide-y divide-line border-y border-line">
               <Toggle label="Personality class" hint="Your class and who it pairs with" checked={showClass} onChange={setShowClass} />
               <Toggle label="Scores" hint="The 0–100 number" checked={scores} onChange={setScores} />
               <Toggle label="Dimension readings" hint="The written description" checked={descriptions} onChange={setDescriptions} />
               <Toggle label="Date taken" hint="When you completed it" checked={date} onChange={setDate} />
-            </div>
+            </ul>
             <p className="mt-2 text-xs text-ink-muted">Your email, account and written insights are never shown.</p>
           </fieldset>
 

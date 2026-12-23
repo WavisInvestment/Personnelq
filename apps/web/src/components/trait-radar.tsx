@@ -4,7 +4,8 @@ import { cn } from '@/lib/cn';
 const SIZE = 360;
 const CENTER = SIZE / 2;
 const RADIUS = 108;
-const LABEL_RADIUS = RADIUS + 34;
+const LABEL_RADIUS = RADIUS + 24;
+const PAD_X = 105;
 
 function point(index: number, scale: number, radius = RADIUS) {
   const angle = (-90 + index * 72) * (Math.PI / 180);
@@ -43,7 +44,7 @@ export function TraitRadar({
 
   return (
     <svg
-      viewBox={`0 0 ${SIZE} ${SIZE}`}
+      viewBox={`${-PAD_X} 0 ${SIZE + PAD_X * 2} ${SIZE}`}
       className={cn('h-auto w-full', className)}
       role="img"
       aria-label="Radar chart of five personality dimensions: curiosity, discipline, energy, warmth and sensitivity"
@@ -101,19 +102,21 @@ export function TraitRadar({
 
       {TRAITS.map((trait, i) => {
         const p = point(i, 1, LABEL_RADIUS);
+        const side = Math.abs(p.x - CENTER) < 8 ? 0 : p.x > CENTER ? 1 : -1;
+        const dotX = side === 0 ? p.x - trait.name.length * 6.2 - 12 : p.x + side * 4;
         return (
-          <g key={trait.key}>
-            <circle cx={p.x} cy={p.y} r="15" fill={trait.color} opacity={muted ? 0.45 : 1} />
+          <g key={trait.key} opacity={muted ? 0.5 : 1}>
+            <circle cx={side === 1 ? p.x + 6 : side === -1 ? p.x - 6 : dotX} cy={p.y} r="7" fill={trait.color} />
             <text
-              x={p.x}
+              x={side === 1 ? p.x + 20 : side === -1 ? p.x - 20 : p.x + 4}
               y={p.y}
-              textAnchor="middle"
+              textAnchor={side === 1 ? 'start' : side === -1 ? 'end' : 'middle'}
               dominantBaseline="central"
-              fontSize="14"
-              fontWeight="700"
-              fill="#ffffff"
+              fontSize="22"
+              fontWeight="600"
+              fill={dark ? '#ffffff' : '#1c2b25'}
             >
-              {trait.letter}
+              {trait.name}
             </text>
           </g>
         );

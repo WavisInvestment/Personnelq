@@ -17,8 +17,8 @@ function MiniBars({ traits }: { traits: ResultSummary['traits'] }) {
         return (
           <li key={meta.key} className="min-w-0" title={`${meta.name}: ${Math.round(score)} (${t?.level_label})`}>
             <div className="flex items-baseline justify-between text-xs">
-              <span className="font-semibold" style={{ color: meta.color }} aria-hidden="true">
-                {meta.letter}
+              <span className="truncate font-semibold" style={{ color: meta.color }}>
+                {meta.name}
               </span>
               <span className="tabular-nums text-ink-muted">{Math.round(score)}</span>
             </div>
@@ -128,7 +128,7 @@ function ResultsFlow() {
                           Overall <span className="font-medium tabular-nums text-ink">{Math.round(r.overall_score)}</span> / 100
                         </p>
                       ) : r.is_preview ? (
-                        <p className="text-sm text-ink-muted">A first read with a short written analysis.</p>
+                        <p className="text-sm text-ink-muted">A first read, with your initial personality class.</p>
                       ) : (
                         <MiniBars traits={r.traits} />
                       )}

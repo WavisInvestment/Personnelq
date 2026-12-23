@@ -49,7 +49,7 @@ export default function LoginPage() {
           <div className="flex flex-wrap gap-3">
             <ButtonLink href="/auth/login">Sign in without it</ButtonLink>
             <ButtonLink href="/" variant="secondary">
-              Go to Personnelq
+              Go to PersonnelQ
             </ButtonLink>
           </div>
         </div>
@@ -75,7 +75,7 @@ export default function LoginPage() {
       subtitle={invited ? 'Use the account for the email address your invitation was sent to.' : 'Pick up where your discovery left off.'}
       footer={
         <>
-          New to Personnelq?{' '}
+          New to PersonnelQ?{' '}
           <Link href={`/auth/signup${authQuery}`} className="font-medium text-brand-700 underline-offset-4 hover:underline">
             {invited ? 'Create your account' : 'Create an account'}
           </Link>

@@ -72,7 +72,7 @@ export default function InvitePage() {
             <h1 className="font-display text-3xl font-medium">This invitation isn’t valid</h1>
             <p className="mx-auto mt-3 max-w-sm text-[15px] text-ink-muted">The link may be mistyped or incomplete. Ask the person who invited you to send it again.</p>
             <ButtonLink href="/" variant="secondary" className="mt-6">
-              Go to Personnelq
+              Go to PersonnelQ
             </ButtonLink>
           </div>
         )}

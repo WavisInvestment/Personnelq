@@ -16,7 +16,7 @@ export const CORE_ASSESSMENTS: CoreAssessmentDefinition[] = [
   {
     slug: 'ocean-snapshot',
     name: 'Free personality preview',
-    description: 'A quick first look at your personality, with a short written analysis.',
+    description: 'A quick first look at your personality, with your initial personality class.',
     type: 'free_snapshot',
     version: '1.0.0',
     estimatedMinutes: 5,

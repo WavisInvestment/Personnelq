@@ -53,7 +53,7 @@ const session = (page, u, orgs = []) => page.evaluateOnNewDocument((t, user) => 
   await a.waitForSelector('button[role=tab]', { timeout: LONG });
   await clickText(a, 'button[role=tab]', 'Assessments');
   await waitText(a, 'Create an assessment');
-  check('tab: the Assessments tab explains it is the company’s own, not official', /not an official Personnelq one/.test(await body(a)));
+  check('tab: the Assessments tab explains it is the company’s own, not official', /not an official PersonnelQ one/.test(await body(a)));
   await a.screenshot({ path: path.join(OUT, '1-assessments-tab.png') });
   check('tab: "Start writing" stays off until the name is long enough', await a.$$eval('button', (b) => b.find((x) => x.textContent.trim() === 'Start writing').disabled));
   await a.type('input[placeholder="Customer service fit"]', 'Customer service fit');
@@ -123,7 +123,7 @@ const session = (page, u, orgs = []) => page.evaluateOnNewDocument((t, user) => 
   await e.waitForFunction(() => location.pathname.startsWith('/company-assessments/'), { timeout: LONG });
   await waitText(e, 'Company assessment');
   t = await body(e);
-  check('intro: says it was written by the company, that HR can see the results, and what to do', /written by\s*Acme Test Co,\s*not by Personnelq/.test(t.replace(/\s+/g, ' ')) && /administrators and HR can see your results/.test(t));
+  check('intro: says it was written by the company, that HR can see the results, and what to do', /written by\s*Acme Test Co,\s*not by PersonnelQ/.test(t.replace(/\s+/g, ' ')) && /administrators and HR can see your results/.test(t));
   await e.screenshot({ path: path.join(OUT, '5-intro.png') });
   await clickText(e, 'button', 'Begin');
   await e.waitForSelector('[role=radiogroup]', { timeout: LONG });

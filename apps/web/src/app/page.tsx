@@ -12,7 +12,7 @@ const FULL_CTA = "Take Full Assessment";
 const steps = [
   {
     title: "Discover",
-    desc: "Start with the free 10-question personality preview. In approximately five minutes, you can receive an initial personality class and a short written overview of your responses.",
+    desc: "Start with the free 10-question personality preview. In approximately five minutes, you can receive an initial personality class and see who it pairs well with.",
   },
   {
     title: "Understand",
@@ -39,7 +39,7 @@ const freeFeatures = [
   "10 questions",
   "Approximately 5 minutes",
   "Initial personality class",
-  "Short written overview",
+  "Who your class pairs well with",
 ];
 
 const CLASS_INDENT = [0, 22, 6, 30, 12, 26, 4, 18];
@@ -114,7 +114,7 @@ export default function Home() {
             </h1>
 
             <p className="mt-7 max-w-md text-[1.05rem] leading-[1.7] text-ink-soft">
-              Personnelq is a personality discovery platform that helps
+              PersonnelQ is a personality discovery platform that helps
               individuals explore their natural tendencies and gives people a
               shared language for understanding differences in how they think,
               communicate, relate and work.
@@ -213,11 +213,11 @@ export default function Home() {
           </ol>
         </section>
 
-        {/* Free vs full: a plain sheet beside a dark one that is cut at the corner */}
+        {/* Free vs Full: a plain sheet beside a dark one that is cut at the corner */}
         <section id="plans" className="scroll-mt-16 bg-paper-soft">
           <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8">
             <h2 className="reveal max-w-2xl font-display text-[2.6rem] font-extrabold leading-[1.02] tracking-[-0.04em]">
-              Free vs full
+              Free vs Full
             </h2>
 
             <div className="mt-14 grid items-start gap-10 lg:grid-cols-[2fr_3fr]">
@@ -295,28 +295,6 @@ export default function Home() {
                 </div>
               </article>
             </div>
-          </div>
-        </section>
-
-        {/* Closing: a line set large, with a loop drawn round the question */}
-        <section className="mx-auto max-w-6xl px-5 py-28 sm:px-8">
-          <div className="reveal flex flex-col items-start justify-between gap-10 md:flex-row md:items-end">
-            <div className="max-w-2xl">
-              <h2 className="font-display text-[2.8rem] font-extrabold leading-[1] tracking-[-0.045em] sm:text-6xl">
-                Take the free Personality Preview: ten questions, five minutes
-              </h2>
-              <p className="mt-8 max-w-md text-[1.05rem] leading-[1.7] text-ink-soft">
-                You receive an initial personality class and a short written overview of your responses.
-              </p>
-            </div>
-            <ButtonLink href="/auth/signup" size="lg" className="h-14 shrink-0 px-9 text-lg shadow-lift">
-              {CTA}
-              <ArrowRight
-                className="h-4 w-4"
-                weight="bold"
-                aria-hidden="true"
-              />
-            </ButtonLink>
           </div>
         </section>
       </main>

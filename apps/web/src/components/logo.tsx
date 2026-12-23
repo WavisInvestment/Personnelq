@@ -33,7 +33,7 @@ export function Logo({
           tone === 'light' ? 'text-white' : 'text-ink',
         )}
       >
-        Personnelq
+        PersonnelQ
       </span>
     </Link>
   );

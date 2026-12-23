@@ -253,7 +253,7 @@ model Session {
 
 model Assessment {
   id              String  @id @default(cuid())
-  // null = a platform-owned assessment (the official Personnelq tests)
+  // null = a platform-owned assessment (the official PersonnelQ tests)
   organization_id String?
 
   // Basic info

@@ -87,7 +87,7 @@ export default function SignupPage() {
           <div className="flex flex-wrap gap-3">
             <ButtonLink href="/auth/login">Sign in</ButtonLink>
             <ButtonLink href="/" variant="secondary">
-              Go to Personnelq
+              Go to PersonnelQ
             </ButtonLink>
           </div>
         </div>
@@ -115,7 +115,7 @@ export default function SignupPage() {
           ? 'Create your account to accept the invitation.'
           : isOrganization
             ? `Set up your ${selected.label.toLowerCase()} and start with a free Personality Preview of your own.`
-            : 'Create your Personnelq account to begin exploring your personality.'
+            : 'Create your PersonnelQ account to begin exploring your personality.'
       }
       footer={
         <>

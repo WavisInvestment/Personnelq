@@ -10,17 +10,17 @@ export const metadata: Metadata = {
   // The address links are resolved against when someone shares the site. Set NEXT_PUBLIC_SITE_URL in production.
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
   title: {
-    default: 'Personnelq: Understand yourself. Understand others. Grow together.',
-    template: '%s · Personnelq',
+    default: 'PersonnelQ: Understand yourself. Understand others. Grow together.',
+    template: '%s · PersonnelQ',
   },
   description:
-    'Personnelq is a personality discovery platform that helps individuals explore their natural tendencies and gives people a shared language for understanding differences in how they think, communicate, relate and work.',
+    'PersonnelQ is a personality discovery platform that helps individuals explore their natural tendencies and gives people a shared language for understanding differences in how they think, communicate, relate and work.',
   openGraph: {
     type: 'website',
-    siteName: 'Personnelq',
-    title: 'Personnelq: Understand yourself. Understand others. Grow together.',
+    siteName: 'PersonnelQ',
+    title: 'PersonnelQ: Understand yourself. Understand others. Grow together.',
     description: 'A personality discovery platform that gives people a shared language for how they think, communicate, relate and work.',
-    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Personnelq: understand your personality, share it your way' }],
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'PersonnelQ: understand your personality, share it your way' }],
   },
   twitter: { card: 'summary_large_image', images: ['/og.png'] },
 };

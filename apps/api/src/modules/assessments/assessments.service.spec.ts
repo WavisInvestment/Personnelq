@@ -513,10 +513,10 @@ describe('AssessmentsService', () => {
         expect(await unconfigured.service.getResult(USER, 'res-1')).toMatchObject({ insights: null, insights_available: false });
       });
 
-      it('offers the short written analysis for the free snapshot too', async () => {
+      it('offers no written analysis for the free snapshot', async () => {
         const { prisma, service } = setup({ CLAUDE_API_KEY: 'sk-ant-api03-realkey1234567890' });
         prisma.assessmentResult.findFirst.mockResolvedValue(resultRow(snapshot, { ai_interpretation: null }));
-        expect(await service.getResult(USER, 'res-1')).toMatchObject({ insights: null, insights_available: true });
+        expect(await service.getResult(USER, 'res-1')).toMatchObject({ insights: null, insights_available: false });
       });
 
       it('ignores damaged stored insights instead of failing to show the result', async () => {

@@ -5,12 +5,14 @@ import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import { ClassEmblem, type ClassKey } from '@/components/class-emblem';
 import { Logo } from '@/components/logo';
+import { ScorePie } from '@/components/results/score-pie';
 import { TierChip } from '@/components/results/class-card';
 import { ButtonLink } from '@/components/ui/button';
 import { authApi } from '@/lib/auth';
 import { formatDate } from '@/lib/assessments';
 import type { PublicBadge } from '@/lib/billing';
 import { TRAITS } from '@/lib/traits';
+import type { TraitKey } from '@/lib/assessments';
 
 
 export default function PublicBadgePage() {
@@ -49,7 +51,7 @@ export default function PublicBadgePage() {
               The link may have expired, or the person who shared it has turned sharing off.
             </p>
             <ButtonLink href="/" variant="secondary" className="mt-6">
-              Go to Personnelq
+              Go to PersonnelQ
             </ButtonLink>
           </div>
         )}
@@ -90,6 +92,23 @@ export default function PublicBadgePage() {
                     <blockquote className="mt-6 max-w-xl whitespace-pre-line border-l-2 border-accent-500 pl-4 text-lg leading-relaxed text-ink-soft">
                       {badge.message}
                     </blockquote>
+                  )}
+
+                  {/* Shown only when the owner left "Scores" / "Dimension readings" on */}
+                  {badge.traits.some((t) => t.score !== null) && (
+                    <div className="mt-8">
+                      <ScorePie traits={badge.traits.map((t) => ({ trait: t.trait as TraitKey, score: t.score ?? 0 }))} />
+                    </div>
+                  )}
+                  {badge.traits.some((t) => t.description) && (
+                    <dl className="mt-8 space-y-4 border-t border-dashed border-line-strong pt-6">
+                      {badge.traits.filter((t) => t.description).map((t) => (
+                        <div key={t.trait}>
+                          <dt className="text-sm font-semibold">{TRAITS.find((x) => x.key === t.trait)?.name} · {t.level_label}</dt>
+                          <dd className="mt-1 text-[15px] leading-relaxed text-ink-soft">{t.description}</dd>
+                        </div>
+                      ))}
+                    </dl>
                   )}
 
                   {cls && (

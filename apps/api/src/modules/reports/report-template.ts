@@ -103,7 +103,7 @@ ${INSIGHT_SECTIONS.map((key) => {
 </style>
 </head>
 <body>
-  <div class="brand">${LOGO}<span>Personnelq</span></div>
+  <div class="brand">${LOGO}<span>PersonnelQ</span></div>
 
   <div class="hero">
     <h1>${h(data.assessmentName)}</h1>

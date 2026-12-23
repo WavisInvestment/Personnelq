@@ -1,7 +1,7 @@
 {
   "name": "@personnelq/api",
   "version": "0.1.0",
-  "description": "Personnelq API - NestJS backend",
+  "description": "PersonnelQ API - NestJS backend",
   "author": "Development Team",
   "private": true,
   "license": "MIT",

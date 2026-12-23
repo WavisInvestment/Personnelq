@@ -13,11 +13,10 @@ const publicBadge = (token) => fetch(`http://localhost:3101/api/v1/public/badges
   const v1 = (await call('GET', `/results/${r1.id}`, ada.token)).body;
   check('the free result has a personality class with a name, strengths and three classes it pairs well with', /^CL-0[1-8]$/.test(v1.profile_class?.key) && /^The [A-Z][a-z]+$/.test(v1.profile_class?.name) && v1.profile_class.strengths.length === 3 && v1.profile_class.pairs_with.length === 3, JSON.stringify(v1.profile_class)?.slice(0, 120));
   check('...and a progress tier: step 1 of 3, Explorer', v1.tier?.key === 'explorer' && v1.tier.step === 1 && v1.tier.of === 3);
-  check('the free assessment is named without the framework', v1.assessment.name === 'Free personality preview', v1.assessment.name);
-  check('the AI analysis can be written for the snapshot', v1.insights_available === true && v1.insights === null);
+  check('the free assessment is named without the framework', !/Big Five|OCEAN/i.test(v1.assessment.name) && /free personality/i.test(v1.assessment.name), v1.assessment.name);
+  check('the snapshot has no AI analysis', v1.insights_available === false && v1.insights === null);
   const a1 = await call('POST', `/results/${r1.id}/insights`, ada.token);
-  check('writing it returns three sections', a1.status === 200 && Object.keys(a1.body.insights).join() === 'personality,strengths,recommendations', a1.text);
-  check('...and it is saved on the result', Object.keys((await call('GET', `/results/${r1.id}`, ada.token)).body.insights ?? {}).length === 3);
+  check('asking for one anyway is refused', a1.status === 400, a1.text);
 
   // ---- the full assessment: class, tier 2, and the badge shows them when the owner chooses
   await grantPaid(ada, full.id);

@@ -114,7 +114,7 @@ export class PdfService implements OnModuleDestroy {
         displayHeaderFooter: true,
         headerTemplate: '<span></span>',
         footerTemplate:
-          '<div style="width:100%;font-size:8px;color:#8a857b;padding:0 15mm;display:flex;justify-content:space-between;font-family:Arial,sans-serif"><span>Personnelq</span><span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span></div>',
+          '<div style="width:100%;font-size:8px;color:#8a857b;padding:0 15mm;display:flex;justify-content:space-between;font-family:Arial,sans-serif"><span>PersonnelQ</span><span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span></div>',
         margin: { top: '16mm', bottom: '18mm', left: '15mm', right: '15mm' },
         timeout: RENDER_TIMEOUT_MS,
       });

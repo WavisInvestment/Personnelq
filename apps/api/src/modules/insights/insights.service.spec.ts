@@ -74,17 +74,12 @@ describe("InsightsService", () => {
     expect(client.complete).not.toHaveBeenCalled();
   });
 
-  it("writes a short analysis for the free snapshot, with its own three sections, and saves it", async () => {
+  it("refuses the free snapshot: its written analysis was removed", async () => {
     const { service, prisma, client } = setup();
-    prisma.assessmentResult.findFirst.mockResolvedValue(
-      row({ assessment: { type: "free_snapshot" } }),
-    );
-    const part = { summary: "A short summary that is long enough to pass.", points: ["First point here", "Second point here"] };
-    client.complete.mockResolvedValue(JSON.stringify({ personality: part, strengths: part, recommendations: part }));
-    const out = await service.getOrGenerate(USER, "res-1");
-    expect(Object.keys(out.insights)).toEqual(["personality", "strengths", "recommendations"]);
-    expect(client.complete.mock.calls[0][0]).toMatch(/quick 10-question/);
-    expect(prisma.assessmentResult.updateMany).toHaveBeenCalled();
+    prisma.assessmentResult.findFirst.mockResolvedValue(row({ assessment: { type: "free_snapshot" } }));
+    const error = await service.getOrGenerate(USER, "res-1").catch((e) => e);
+    expect(error.getResponse().code).toBe("INSIGHTS_NOT_AVAILABLE");
+    expect(client.complete).not.toHaveBeenCalled();
   });
 
   it("returns saved insights without calling Claude again (generated once, free to re-open)", async () => {
