@@ -82,8 +82,8 @@ function Intro({
           <li className="flex gap-3">
             <Dot />
             <span>
-              The Free Preview gives you an initial personality class and a short written overview of your responses. The full assessment adds
-              your complete profile and class, a detailed reading and a shareable badge.
+              The Free Preview gives you an initial personality class. The full assessment adds your score in every dimension,
+              written insights, a PDF report and a shareable badge.
             </span>
           </li>
         ) : (

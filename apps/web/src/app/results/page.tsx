@@ -128,7 +128,7 @@ function ResultsFlow() {
                           Overall <span className="font-medium tabular-nums text-ink">{Math.round(r.overall_score)}</span> / 100
                         </p>
                       ) : r.is_preview ? (
-                        <p className="text-sm text-ink-muted">A first read with a short written analysis.</p>
+                        <p className="text-sm text-ink-muted">A first read, with your initial personality class.</p>
                       ) : (
                         <MiniBars traits={r.traits} />
                       )}

@@ -44,7 +44,7 @@ export default function PrivacyPage() {
       <p>PersonnelQ works with selected external service providers to deliver certain platform features. These providers receive only the information required to perform their respective services. The services currently used include:</p>
       <ul>
         <li><strong>Paystack (payment processing).</strong> Paystack processes payments made on PersonnelQ. The information shared includes your email address and the payment amount. Your card details are handled directly by Paystack.</li>
-        <li><strong>Anthropic, Claude (AI-generated insights).</strong> We use Anthropic’s Claude to generate the brief analysis provided with the free Personality Preview and the written insights included in the Full Personality Assessment. To generate these insights, we share your five assessment dimension scores and personality class. Your name, email address and other personal account details are not included in the information sent for this purpose.</li>
+        <li><strong>Anthropic, Claude (AI-generated insights).</strong> We use Anthropic’s Claude to generate the written insights included in the Full Personality Assessment. To generate these insights, we share your five assessment dimension scores and personality class. Your name, email address and other personal account details are not included in the information sent for this purpose.</li>
         <li><strong>Resend (email delivery).</strong> Resend helps us deliver service-related emails, including payment receipts, assessment invitations, reminders, password reset messages and reports you request.</li>
       </ul>
       <p>These providers process information as necessary to deliver their services to PersonnelQ.</p>

@@ -1095,7 +1095,7 @@ export class AssessmentsService {
       previous_result_id: result.previous_result_id,
       completed_at: result.submission.completed_at,
       duration_seconds: result.submission.duration_seconds,
-      // The snapshot is a preview: it comes with a short written analysis and a class, not the dimension-by-dimension reading.
+      // The snapshot is a preview: it comes with a class only, no written insights or dimension-by-dimension reading.
       is_preview: isPreview,
       // Set when this result was taken for a company, which can therefore see it.
       company: result.organization?.name ?? null,

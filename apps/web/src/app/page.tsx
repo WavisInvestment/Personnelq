@@ -12,7 +12,7 @@ const FULL_CTA = "Take Full Assessment";
 const steps = [
   {
     title: "Discover",
-    desc: "Start with the free 10-question personality preview. In approximately five minutes, you can receive an initial personality class and a short written overview of your responses.",
+    desc: "Start with the free 10-question personality preview. In approximately five minutes, you can receive an initial personality class and see who it pairs well with.",
   },
   {
     title: "Understand",
@@ -39,7 +39,7 @@ const freeFeatures = [
   "10 questions",
   "Approximately 5 minutes",
   "Initial personality class",
-  "Short written overview",
+  "Who your class pairs well with",
 ];
 
 const CLASS_INDENT = [0, 22, 6, 30, 12, 26, 4, 18];

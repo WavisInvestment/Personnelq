@@ -69,7 +69,7 @@ export const INSIGHT_SECTIONS = [
   ['recommendations', 'Where to go from here'],
 ] as const;
 export type InsightKey = (typeof INSIGHT_SECTIONS)[number][0];
-/** The full reading has all eight sections; the free snapshot's short analysis has three of them. */
+/** The full assessment's written reading: eight sections. The free preview has none. */
 export type Insights = Partial<Record<InsightKey, { summary: string; points: string[] }>>;
 
 /** A personality class: a named style, with the classes it tends to work well with. Never a rank. */
