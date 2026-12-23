@@ -52,8 +52,8 @@ module.exports = {
       },
       fontFamily: {
         sans: ['var(--font-sans)', ...defaultTheme.fontFamily.sans],
-        display: ['var(--font-display)', ...defaultTheme.fontFamily.sans],
-        serif: ['var(--font-serif)', 'Georgia', ...defaultTheme.fontFamily.serif],
+        display: ['var(--font-sans)', ...defaultTheme.fontFamily.sans],
+        serif: ['var(--font-sans)', ...defaultTheme.fontFamily.sans],
       },
       boxShadow: {
         card: 'none',

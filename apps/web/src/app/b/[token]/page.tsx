@@ -117,7 +117,7 @@ export default function PublicBadgePage() {
               <div className="mt-6 border-t border-line-strong pt-6">
                 <p className="text-lg font-medium text-ink-soft">Curious about your own profile?</p>
                 <Link href="/auth/signup" className="mt-1 inline-block text-[15px] font-semibold text-brand-700 underline underline-offset-4 hover:text-brand-900">
-                  Take the free snapshot
+                  Take the Free Preview
                 </Link>
               </div>
             </div>

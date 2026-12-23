@@ -11,26 +11,26 @@ export interface AccountTypeOption {
 export const ACCOUNT_TYPE_OPTIONS: AccountTypeOption[] = [
   {
     value: 'individual',
-    label: 'Just me',
+    label: 'Individual',
     hint: 'Take assessments for yourself',
   },
   {
     value: 'corporate',
-    label: 'A company',
+    label: 'Company',
     hint: 'Understand your team',
     organizationLabel: 'Company name',
     organizationPlaceholder: 'Acme Logistics',
   },
   {
     value: 'school',
-    label: 'A school',
+    label: 'School',
     hint: 'Students and staff',
     organizationLabel: 'School name',
     organizationPlaceholder: 'Westfield Secondary School',
   },
   {
     value: 'church',
-    label: 'A church or community',
+    label: 'Community',
     hint: 'Members and groups',
     organizationLabel: 'Church or community name',
     organizationPlaceholder: 'Grace Chapel',

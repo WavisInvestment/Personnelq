@@ -114,8 +114,8 @@ export default function SignupPage() {
         invited
           ? 'Create your account to accept the invitation.'
           : isOrganization
-            ? `Set up ${selected.label.toLowerCase().replace(/^a /, 'your ')} and start with a free snapshot of your own personality.`
-            : 'Start with a free snapshot of your personality. It takes about five minutes.'
+            ? `Set up your ${selected.label.toLowerCase()} and start with a free Personality Preview of your own.`
+            : 'Create your Personnelq account to begin exploring your personality.'
       }
       footer={
         <>

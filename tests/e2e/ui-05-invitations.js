@@ -68,7 +68,7 @@ const signup = (b) => call('POST', '/auth/signup', null, { first_name: 'Test', l
   await p.waitForSelector('input[name=email]', { timeout: LONG });
   t = await body(p);
   check('sign-up: names the company and inviter and shows the role as fixed', /Join Acme Test Co/.test(t) && /Ada Boss/.test(t) && /Role\s*\n?\s*Employee/.test(t) && /Support/.test(t) && /Agent/.test(t));
-  check('sign-up: there is no "who are you signing up as" choice and no organisation name field', !/A company|A school|A church or community|Just me/.test(t) && (await p.$('input[name=organization_name]')) === null);
+  check('sign-up: there is no "who are you signing up as" choice and no organisation name field', !/\bIndividual\b|\bSchool\b|\bCommunity\b/.test(t) && (await p.$('input[name=organization_name]')) === null);
   const email = await p.$('input[name=email]');
   check('sign-up: the email is already filled in with the invited address, and is read-only', (await p.$eval('input[name=email]', (e) => e.value)) === newEmail && (await p.$eval('input[name=email]', (e) => e.readOnly)));
   await email.click();
@@ -138,7 +138,7 @@ const signup = (b) => call('POST', '/auth/signup', null, { first_name: 'Test', l
   await r.goto(`${WEB}/auth/signup`, { waitUntil: 'domcontentloaded', timeout: LONG });
   await waitText(r, 'Create your account');
   t = await body(r);
-  check('ordinary sign-up is unchanged: account type choice, editable email', /A company/.test(t) && (await r.$eval('input[name=email]', (e) => !e.readOnly)));
+  check('ordinary sign-up is unchanged: account type choice, editable email', /\bCompany\b/.test(t) && /\bIndividual\b/.test(t) && (await r.$eval('input[name=email]', (e) => !e.readOnly)));
   await r.goto(`${WEB}/auth/login`, { waitUntil: 'domcontentloaded', timeout: LONG });
   await waitText(r, 'Welcome back');
   check('ordinary sign-in is unchanged: editable email', await r.$eval('input[name=email]', (e) => !e.readOnly));

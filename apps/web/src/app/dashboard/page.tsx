@@ -362,7 +362,7 @@ function DashboardContent() {
             )}
             <p className="mt-3 text-sm leading-relaxed text-ink-muted">
               {profile
-                ? `From your ${profile.is_preview ? 'free snapshot' : 'full assessment'} on ${formatDate(profile.completed_at)}.${classView?.tier?.next ? ` ${classView.tier.next}` : ''}`
+                ? `From your ${profile.is_preview ? 'Free Preview' : 'Full Assessment'} on ${formatDate(profile.completed_at)}.${classView?.tier?.next ? ` ${classView.tier.next}` : ''}`
                 : 'Your class and profile appear here after your first assessment.'}
             </p>
           </section>

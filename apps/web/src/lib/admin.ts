@@ -244,3 +244,14 @@ export const reactivatePerson = (id: string) => post(`/admin/users/${id}/reactiv
 export const suspendCompany = (id: string, reason: string) => post(`/admin/organizations/${id}/suspend`, { reason });
 export const reactivateCompany = (id: string) => post(`/admin/organizations/${id}/reactivate`);
 export const refundPayment = (id: string, reason: string) => post(`/admin/payments/${id}/refund`, { reason }, once());
+
+export type FeatureStatus = 'operational' | 'degraded' | 'down' | 'idle' | 'not_configured';
+
+export interface SystemStatus {
+  checked_at: string;
+  overall: FeatureStatus;
+  counts: Record<FeatureStatus, number>;
+  features: { key: string; name: string; status: FeatureStatus; summary: string; details: { label: string; value: string }[] }[];
+  recent_errors: { feature: string; at: string; message: string }[];
+  server: { started_at: string; uptime_seconds: number; node: string; environment: string; note: string };
+}

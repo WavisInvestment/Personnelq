@@ -45,7 +45,7 @@ describe("insight prompts", () => {
 
   it("asks the snapshot analysis for a whole-person read, with the class, and no scores or breakdown", () => {
     expect(SNAPSHOT_SYSTEM_PROMPT).toMatch(/do not quote any scores/i);
-    expect(buildSnapshotPrompt(scores)).toMatch(/profile class is "CL-0[1-8]"/);
+    expect(buildSnapshotPrompt(scores)).toMatch(/profile class is "The [A-Z][a-z]+"/);
   });
 
   it("tells Claude to stay non-clinical and to reply with JSON only", () => {

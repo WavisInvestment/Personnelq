@@ -10,7 +10,7 @@ const USER = 'user-1';
 const snapshot = {
   id: 'a-snap',
   slug: 'ocean-snapshot',
-  name: 'Free personality snapshot',
+  name: 'Free personality preview',
   description: null,
   type: 'free_snapshot',
   version: '1.0.0',
@@ -463,7 +463,7 @@ describe('AssessmentsService', () => {
       const result = await service.getResult(USER, 'res-1');
 
       expect(result.is_preview).toBe(true);
-      expect(result.profile_class).toMatchObject({ key: expect.any(String), name: expect.stringMatching(/^CL-0[1-8]$/) });
+      expect(result.profile_class).toMatchObject({ key: expect.stringMatching(/^CL-0[1-8]$/), name: expect.stringMatching(/^The [A-Z][a-z]+$/) });
       expect(result.profile_class!.pairs_with).toHaveLength(3);
       expect(result.tier).toMatchObject({ key: 'insight' });
       expect(result.disclaimer).toBeNull();

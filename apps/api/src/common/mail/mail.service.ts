@@ -2,6 +2,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Resend } from 'resend';
 import { escapeHtml } from '../html';
+import { health } from '../health/health';
 import { BRAND, detailRows, emailLayout } from './mail-layout';
 
 export type MailOutcome = 'sent' | 'not_configured' | 'failed';
@@ -57,8 +58,10 @@ export class MailService {
       // Resend v1 does not throw when the API rejects a request: it resolves with the error body.
       // A real success always carries the new email's id.
       if (!result?.id) throw new Error(result?.message || 'Resend did not accept the email');
+      health.success('email');
       return 'sent';
     } catch (err) {
+      health.failure('email', err);
       const from = this.configService.get<string>('FROM_EMAIL') || '';
       const hint = !from || /.local$/i.test(from) ? ' FROM_EMAIL must be on a domain verified in Resend (or onboarding@resend.dev for testing, which only delivers to your own Resend account email).' : '';
       this.logger.error(`Failed to send "${options.subject}" to ${options.to}: ${(err as Error).message}.${hint}`);
