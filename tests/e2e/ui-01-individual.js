@@ -151,7 +151,7 @@ async function login(page, user, first = 'Test', last = 'User') {
   await pub.goto(link.replace('localhost:3100', 'localhost:3100'), { waitUntil: 'domcontentloaded', timeout: LONG });
   await waitText(pub, 'Ada');
   t = await body(pub);
-  check('public badge: anyone (no login) sees the name and the class, and no trait scores', /Ada/.test(t) && /The (Pathfinder|Architect|Anchor|Spark|Steward|Observer|Catalyst|Empath)/.test(t) && !['Curiosity', 'Discipline', 'Energy', 'Warmth', 'Sensitivity'].some((x) => t.includes(x)) && !/\/100/.test(t));
+  check('public badge: anyone (no login) sees the name, the class and the score chart (scores are on by default)',/Ada/.test(t) && /The (Pathfinder|Architect|Anchor|Spark|Steward|Observer|Catalyst|Empath)/.test(t) && /Your score by dimension/.test(t) && ['Curiosity', 'Discipline', 'Energy', 'Warmth', 'Sensitivity'].every((x) => t.includes(x)));
   check('public badge: shows no email, no insights, no account details', !t.includes(ada.email) && !/How you lead/.test(t));
   check('public badge: marked noindex', (await pub.$eval('meta[name=robots]', (m) => m.content).catch(() => '')).includes('noindex'));
   await pub.screenshot({ path: path.join(OUT, '8-public-badge.png'), fullPage: true });
@@ -160,15 +160,15 @@ async function login(page, user, first = 'Test', last = 'User') {
   // hide scores and show descriptions, add a message
   await page.$eval('textarea', (el) => { el.focus(); });
   await page.type('textarea', 'Open to mentoring');
-  const boxes = await page.$$('fieldset input[type=checkbox]');
-  await boxes[0].click(); // scores off
-  await boxes[1].click(); // readings on
+  const boxes = await page.$$('fieldset label');
+  await boxes[1].click(); // scores off
+  await boxes[2].click(); // readings on
   await clickButton(page, 'Save changes');
   await waitText(page, 'Saved. Your badge is live.');
   await pub.reload({ waitUntil: 'domcontentloaded' });
   await waitText(pub, 'Open to mentoring');
   t = await body(pub);
-  check('public badge: follows the owner’s new choices (message shown, scores hidden)', !/\/100/.test(t) && /Open to mentoring/.test(t));
+  check('public badge: follows the owner’s new choices (message shown, scores hidden, readings shown)', !/Your score by dimension/.test(t) && /Warmth ·/.test(t) && /Open to mentoring/.test(t));
 
   // off, then confirm the link is dead
   await clickButton(page, 'Turn sharing off');

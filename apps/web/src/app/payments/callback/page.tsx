@@ -132,7 +132,7 @@ function Success({ result }: { result: VerifyResponse }) {
         <dl className="grid grid-cols-2 gap-4 p-5 text-sm rounded-xl bg-paper-soft">
           <div>
             <dt className="text-ink-muted">For</dt>
-            <dd className="mt-0.5 font-medium">{p.description ?? 'Personnelq'}</dd>
+            <dd className="mt-0.5 font-medium">{p.description ?? 'PersonnelQ'}</dd>
           </div>
           <div>
             <dt className="text-ink-muted">Amount</dt>

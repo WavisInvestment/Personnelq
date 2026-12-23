@@ -50,7 +50,7 @@ export class InsightsService {
     if (!result) throw new NotFoundException("Result not found");
 
     const snapshot = result.assessment.type === "free_snapshot";
-    if (!snapshot && result.assessment.type !== "full_assessment") {
+    if (snapshot || result.assessment.type !== "full_assessment") {
       throw new BadRequestException({
         statusCode: 400,
         message: "Written insights are part of the personality assessments.",

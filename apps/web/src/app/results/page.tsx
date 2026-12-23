@@ -17,8 +17,8 @@ function MiniBars({ traits }: { traits: ResultSummary['traits'] }) {
         return (
           <li key={meta.key} className="min-w-0" title={`${meta.name}: ${Math.round(score)} (${t?.level_label})`}>
             <div className="flex items-baseline justify-between text-xs">
-              <span className="font-semibold" style={{ color: meta.color }} aria-hidden="true">
-                {meta.letter}
+              <span className="truncate font-semibold" style={{ color: meta.color }}>
+                {meta.name}
               </span>
               <span className="tabular-nums text-ink-muted">{Math.round(score)}</span>
             </div>

@@ -1,7 +1,7 @@
 import { escapeHtml } from '../html';
 
 /** The product name as it appears in every email. */
-export const BRAND = 'Personnelq';
+export const BRAND = 'PersonnelQ';
 
 const INK = '#1b211e';
 const MUTED = '#575d57';

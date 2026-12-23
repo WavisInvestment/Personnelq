@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import Link from "next/link";
 import { AppShell, useSessionUser } from "@/components/app-shell";
 import { BadgePanel } from "@/components/results/badge-panel";
+import { ScorePie } from "@/components/results/score-pie";
 import { InsightsPanel } from "@/components/results/insights-panel";
 import { ReportActions } from "@/components/results/report-actions";
 import { ClassCard } from "@/components/results/class-card";
@@ -234,29 +235,41 @@ function ResultFlow({ id }: { id: string }) {
       )}
 
       {result.profile_class && (
-        <div className="mt-12">
+        <div className={`mt-12 grid items-start gap-10 ${result.is_preview ? "" : "xl:grid-cols-[1fr_20rem]"}`}>
           <ClassCard
             profile={result.profile_class}
             tier={result.tier}
             early={result.is_preview}
           />
+          {!result.is_preview && <ScorePie traits={result.traits} />}
         </div>
       )}
 
       {
         <div className="mt-12 space-y-8">
-          <InsightsPanel
-            resultId={result.id}
-            initial={result.insights}
-            generatedAt={result.insights_generated_at}
-            available={result.insights_available}
-            snapshot={result.is_preview}
-            onGenerated={(insights, generatedAt) =>
-              setResult((r) =>
-                r ? { ...r, insights, insights_generated_at: generatedAt } : r,
-              )
-            }
-          />
+          {result.is_preview ? (
+            <section className="border-t border-line py-6 sm:py-8">
+              <h2 className="font-display text-2xl font-bold tracking-[-0.03em]">Try the full assessment</h2>
+              <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-ink-soft">
+                Go deeper with 40 more questions: your score in every dimension, a written reading, a report and a shareable badge.
+              </p>
+              <ButtonLink href="/assessments/full" className="mt-5">Try the full assessment</ButtonLink>
+            </section>
+          ) : (
+            <>
+              <InsightsPanel
+                resultId={result.id}
+                initial={result.insights}
+                generatedAt={result.insights_generated_at}
+                available={result.insights_available}
+                onGenerated={(insights, generatedAt) =>
+                  setResult((r) =>
+                    r ? { ...r, insights, insights_generated_at: generatedAt } : r,
+                  )
+                }
+              />
+            </>
+          )}
           {!result.is_preview && (
             <div className="grid items-start gap-8 lg:grid-cols-2">
               <ReportActions resultId={result.id} />

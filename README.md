@@ -1,4 +1,4 @@
-# Personnelq Platform
+# PersonnelQ Platform
 
 Psychometric assessment SaaS: a free 10-question snapshot, a paid 50-question Big Five (OCEAN) assessment, AI-written insights, PDF reports and shareable badges, for individuals and organisations.
 

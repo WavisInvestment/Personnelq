@@ -61,7 +61,7 @@ async function bootstrap() {
 
   const port = process.env.PORT || 3001;
   await app.listen(port);
-  console.log(`Personnelq API running on http://localhost:${port}/api/v1`);
+  console.log(`PersonnelQ API running on http://localhost:${port}/api/v1`);
 }
 
 bootstrap();

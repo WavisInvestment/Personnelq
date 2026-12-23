@@ -47,7 +47,7 @@ describe('MailService', () => {
   describe('contents', () => {
     it('sends from the configured address to exactly one recipient', async () => {
       await make().sendPasswordReset('a@b.com', 'Ada', 'http://x/reset');
-      expect(send.mock.calls[0][0]).toMatchObject({ from: 'Personnelq <noreply@example.com>', to: 'a@b.com', subject: 'Reset your password' });
+      expect(send.mock.calls[0][0]).toMatchObject({ from: 'PersonnelQ <noreply@example.com>', to: 'a@b.com', subject: 'Reset your password' });
     });
 
     it('escapes names and links so nothing a user typed can inject markup', async () => {

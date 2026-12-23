@@ -91,7 +91,7 @@ function Flow({ id }: { id: string }) {
       </dl>
 
       <Alert tone="info" className="mt-8">
-        This assessment was written by <strong className="font-semibold">{item.company.name}</strong>, not by Personnelq. <strong className="font-semibold">The company’s administrators and HR can see your results.</strong> Your own results and anything you take privately stay private.
+        This assessment was written by <strong className="font-semibold">{item.company.name}</strong>, not by PersonnelQ. <strong className="font-semibold">The company’s administrators and HR can see your results.</strong> Your own results and anything you take privately stay private.
       </Alert>
       <p className="mt-5 text-[15px] leading-relaxed text-ink-soft">Rate how much each statement describes you, from strongly disagree to strongly agree. Your answers save as you go, so you can stop and pick it up later.</p>
 

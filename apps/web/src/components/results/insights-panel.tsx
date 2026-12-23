@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { INSIGHT_SECTIONS, readApiProblem, formatDate, type Insights } from '@/lib/assessments';
@@ -11,15 +11,12 @@ export function InsightsPanel({
   initial,
   generatedAt,
   available,
-  snapshot = false,
   onGenerated,
 }: {
   resultId: string;
   initial: Insights | null;
   generatedAt: string | null;
   available: boolean;
-  /** The free snapshot's short analysis: written as soon as the page opens, three sections. */
-  snapshot?: boolean;
   onGenerated: (insights: Insights, generatedAt: string | null) => void;
 }) {
   const [busy, setBusy] = useState(false);
@@ -37,36 +34,6 @@ export function InsightsPanel({
       setBusy(false);
     }
   };
-
-  // The free analysis is part of the result, so it is written on first view instead of waiting for a click.
-  const auto = useRef(false);
-  useEffect(() => {
-    if (snapshot && available && !initial && !auto.current) {
-      auto.current = true;
-      void generate();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [snapshot, available, initial]);
-
-  if (!initial && snapshot) {
-    return (
-      <section aria-labelledby="insights-heading" className="border-t border-line py-6 sm:py-8">
-        <h2 id="insights-heading" className="font-display text-2xl font-bold tracking-[-0.03em]">
-          Your first read
-        </h2>
-        {error && <Alert tone="error" className="mt-5">{error}</Alert>}
-        {!available ? (
-          <Alert tone="info" className="mt-5">The written analysis isn’t available right now. Please check back soon.</Alert>
-        ) : error ? (
-          <Button className="mt-5" variant="secondary" onClick={generate} loading={busy}>
-            Try again
-          </Button>
-        ) : (
-          <p className="mt-3 animate-pulse text-[15px] text-ink-muted" role="status">Writing your analysis. This can take up to half a minute…</p>
-        )}
-      </section>
-    );
-  }
 
   if (!initial) {
     return (
@@ -95,7 +62,7 @@ export function InsightsPanel({
     <section aria-labelledby="insights-heading">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 id="insights-heading" className="font-display text-3xl font-medium">
-          {snapshot ? 'Your written analysis' : 'Your written insights'}
+          Your written insights
         </h2>
         {generatedAt && <p className="text-sm text-ink-muted">Written {formatDate(generatedAt)}</p>}
       </div>
@@ -106,7 +73,7 @@ export function InsightsPanel({
           const section = initial[key]!;
           return (
             <article key={key} className="p-6 rounded-xl bg-paper-soft">
-              <h3 className="font-display text-xl font-medium">{snapshot && key === 'personality' ? 'Your first read' : snapshot && key === 'strengths' ? 'What you do well' : title}</h3>
+              <h3 className="font-display text-xl font-medium">{title}</h3>
               <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">{section.summary}</p>
               <ul className="mt-4 space-y-2 text-[15px] leading-relaxed text-ink-soft">
                 {section.points.map((point, i) => (

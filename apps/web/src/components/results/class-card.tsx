@@ -18,23 +18,26 @@ export function TierChip({ tier }: { tier: Tier }) {
 /** The personality class: who this person is like, what they do well, and the classes they tend to work well with. */
 export function ClassCard({ profile, tier, early = false }: { profile: ProfileClass; tier?: Tier | null; early?: boolean }) {
   return (
-    <section aria-labelledby="class-heading" className="grid gap-8 lg:grid-cols-[auto_1fr] lg:gap-12">
-      <ClassEmblem name={profile.key as ClassKey} className="h-28 w-28 sm:h-36 sm:w-36" />
-      <div>
-        <p className="text-sm font-medium text-ink-muted">
-          {early ? 'Your class, from a first look' : 'Your personality class'} · {profile.key}
-        </p>
-        <h2 id="class-heading" className="mt-1 font-display text-[2.4rem] font-extrabold leading-[1] tracking-[-0.045em] sm:text-5xl">
-          {profile.name}
-        </h2>
-        <p className="mt-3 text-xl text-ink-soft">{profile.tagline}</p>
-        {tier && (
-          <div className="mt-4">
-            <TierChip tier={tier} />
-          </div>
-        )}
-        <p className="mt-5 max-w-2xl text-[1.02rem] leading-[1.75] text-ink-soft">{profile.description}</p>
-
+    <section aria-labelledby="class-heading" className="grid gap-8 lg:gap-12">
+      <div className="w-full flex flex-row flex-start gap-6 sm:gap-8 lg:gap-12">
+        <ClassEmblem name={profile.key as ClassKey} className="h-28 w-28 sm:h-36 sm:w-36" />
+        <div>
+          <p className="text-sm font-medium text-ink-muted">
+            {early ? 'Your class, from a first look' : 'Your personality class'} · {profile.key}
+          </p>
+          <h2 id="class-heading" className="mt-1 font-display text-[2rem] font-extrabold leading-[1] tracking-[-0.045em] sm:text-5xl">
+            {profile.name}
+          </h2>
+          <p className="mt-3 sm:text-xl text-ink-soft">{profile.tagline}</p>
+          {tier && (
+            <div className="mt-4">
+              <TierChip tier={tier} />
+            </div>
+          )}
+        </div>
+      </div>
+      <div className="w-full">
+        <p className="max-w-2xl text-[1.02rem] leading-[1.75] text-ink-soft">{profile.description}</p>
         <div className="mt-8 grid gap-8 sm:grid-cols-2">
           <div>
             <h3 className="font-display text-lg font-bold tracking-[-0.02em]">What you do well</h3>
@@ -73,6 +76,7 @@ export function ClassCard({ profile, tier, early = false }: { profile: ProfileCl
           {early ? ' This is a first read from ten questions; the full assessment gives a more reliable class.' : ''}
         </p>
       </div>
+
     </section>
   );
 }

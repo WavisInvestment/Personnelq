@@ -43,7 +43,7 @@ export function AssessmentsTab({ organizationId }: { organizationId: string }) {
       <form onSubmit={create} className="py-6 sm:py-8 border-t border-line">
         <h2 className="font-display text-xl font-medium">Create an assessment</h2>
         <p className="mt-1 max-w-2xl text-sm leading-relaxed text-ink-muted">
-          Write your own statements, group them into sections and say what each score means. Once published, everyone in your company can take it, and you see the results here. It is labelled as your company’s own assessment, not an official Personnelq one.
+          Write your own statements, group them into sections and say what each score means. Once published, everyone in your company can take it, and you see the results here. It is labelled as your company’s own assessment, not an official PersonnelQ one.
         </p>
         <div className="mt-5 flex flex-wrap items-end gap-3">
           <label className="block min-w-[16rem] flex-1 text-sm font-medium">

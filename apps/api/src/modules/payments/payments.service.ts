@@ -153,7 +153,7 @@ export class PaymentsService {
     }
 
     if (payment.user) {
-      await this.mail.sendRefundNotice(payment.user.email, { first_name: payment.user.first_name, description: payment.description ?? 'Personnelq', amount: formatMoney(payment.amount, payment.currency) });
+      await this.mail.sendRefundNotice(payment.user.email, { first_name: payment.user.first_name, description: payment.description ?? 'PersonnelQ', amount: formatMoney(payment.amount, payment.currency) });
     }
     return { id: paymentId, status: 'refunded' as const, refund_status: outcome.status };
   }
@@ -453,7 +453,7 @@ export class PaymentsService {
     const path = payment.payment_type === 'assessment' ? '/assessments/full' : '/dashboard';
     await this.mail.sendPaymentReceipt(payment.user.email, {
       first_name: payment.user.first_name,
-      description: payment.description ?? 'Personnelq',
+      description: payment.description ?? 'PersonnelQ',
       amount: formatMoney(payment.amount, payment.currency),
       reference: payment.provider_reference,
       paid_at: paidAt,

@@ -199,7 +199,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       <footer className="border-t border-line/70">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-6 text-[13px] text-ink-muted sm:px-8">
-          <p>&copy; <span suppressHydrationWarning>{new Date().getFullYear()}</span> Personnelq</p>
+          <p>&copy; <span suppressHydrationWarning>{new Date().getFullYear()}</span> PersonnelQ</p>
           <nav aria-label="Legal" className="flex gap-5">
             <Link href="/privacy" className="hover:text-ink">
               Privacy

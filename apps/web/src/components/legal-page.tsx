@@ -29,7 +29,7 @@ export function ContactLine({ topic }: { topic: string }) {
   return (
     <>
       <p>
-        If you have questions about {topic}, need help with your account or your information, or would like to request a change or deletion, you can reply to any email you have received from Personnelq
+        If you have questions about {topic}, need help with your account or your information, or would like to request a change or deletion, you can reply to any email you have received from PersonnelQ
         {CONTACT_EMAIL ? (
           <>
             {' '}or write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
@@ -37,7 +37,7 @@ export function ContactLine({ topic }: { topic: string }) {
         ) : null}
         .
       </p>
-      <p>If you joined through an organisation, you may also contact the organisation that invited you and ask them to reach out to Personnelq on your behalf.</p>
+      <p>If you joined through an organisation, you may also contact the organisation that invited you and ask them to reach out to PersonnelQ on your behalf.</p>
     </>
   );
 }

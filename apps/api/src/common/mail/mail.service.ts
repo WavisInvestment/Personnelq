@@ -25,7 +25,7 @@ export class MailService {
     return !!key && !PLACEHOLDER.test(key);
   }
 
-  /** "Personnelq <address>", so inboxes show the product name. A FROM_EMAIL that already has a name is left alone. */
+  /** "PersonnelQ <address>", so inboxes show the product name. A FROM_EMAIL that already has a name is left alone. */
   private sender(): string {
     const from = this.configService.get<string>('FROM_EMAIL') || 'noreply@personnelq.local';
     return from.includes('<') ? from : `${BRAND} <${from}>`;
@@ -75,9 +75,9 @@ export class MailService {
         to,
         subject: 'Reset your password',
         html: emailLayout({
-          preheader: 'Choose a new password for your Personnelq account.',
+          preheader: 'Choose a new password for your PersonnelQ account.',
           heading: 'Reset your password',
-          body: `<p style="margin:0 0 12px">Hi ${escapeHtml(first_name)},</p><p style="margin:0">We received a request to reset the password on your Personnelq account. Choose a new one with the button below.</p>`,
+          body: `<p style="margin:0 0 12px">Hi ${escapeHtml(first_name)},</p><p style="margin:0">We received a request to reset the password on your PersonnelQ account. Choose a new one with the button below.</p>`,
           button: { label: 'Choose a new password', href: reset_link },
           note: 'This link works for 1 hour. If you didn’t ask for it, ignore this email: your password stays as it is.',
         }),
@@ -103,7 +103,7 @@ export class MailService {
             ['Reference', details.reference],
             ['Date', details.paid_at.toUTCString()],
           ])}`,
-          button: { label: 'Continue to Personnelq', href: details.link },
+          button: { label: 'Continue to PersonnelQ', href: details.link },
           note: 'Keep this email as your receipt.',
         }),
       },
@@ -120,9 +120,9 @@ export class MailService {
         to,
         subject: `${details.inviter} invited you to take a personality assessment`,
         html: emailLayout({
-          preheader: `${details.organization} has invited you to Personnelq.`,
+          preheader: `${details.organization} has invited you to PersonnelQ.`,
           heading: `You’re invited to join ${details.organization}`,
-          body: `<p style="margin:0 0 12px">${escapeHtml(details.inviter)} from <strong>${escapeHtml(details.organization)}</strong> invited you to take the Personnelq full assessment.</p>
+          body: `<p style="margin:0 0 12px">${escapeHtml(details.inviter)} from <strong>${escapeHtml(details.organization)}</strong> invited you to take the PersonnelQ full assessment.</p>
 <p style="margin:0 0 6px"><strong>What the organisation sees</strong></p>
 <p style="margin:0 0 12px">Results you take through this invitation are visible to the organisation’s administrators and HR team. Your personal results, badges and anything you take on your own stay private.</p>
 <p style="margin:0">If you already have an account, you can leave the organisation at any time and it then stops seeing your results. An account created from this invitation stays with the organisation: it can’t leave, be deleted or change its email address until the organisation removes you. To keep full control, sign in with an account you already have.</p>`,
@@ -142,7 +142,7 @@ export class MailService {
         html: emailLayout({
           preheader: 'It takes about 20 minutes and your progress is saved as you go.',
           heading: 'Pick up where you left off',
-          body: `<p style="margin:0 0 12px">Hi ${escapeHtml(details.first_name)},</p><p style="margin:0">${escapeHtml(details.sender)} at <strong>${escapeHtml(details.organization)}</strong> is gently reminding you to finish the Personnelq full assessment. It takes about 20 minutes, your progress saves as you go, and ${escapeHtml(details.organization)} covers the cost.</p>`,
+          body: `<p style="margin:0 0 12px">Hi ${escapeHtml(details.first_name)},</p><p style="margin:0">${escapeHtml(details.sender)} at <strong>${escapeHtml(details.organization)}</strong> is gently reminding you to finish the PersonnelQ full assessment. It takes about 20 minutes, your progress saves as you go, and ${escapeHtml(details.organization)} covers the cost.</p>`,
           button: { label: 'Continue the assessment', href: details.link },
           note: `Results you take through ${escapeHtml(details.organization)} are visible to its administrators and HR. If you joined with an existing account you can leave at any time from your dashboard.`,
         }),
@@ -178,9 +178,9 @@ export class MailService {
         to,
         subject: 'Confirm your email address',
         html: emailLayout({
-          preheader: 'One quick step to finish setting up Personnelq.',
+          preheader: 'One quick step to finish setting up PersonnelQ.',
           heading: 'Confirm your email address',
-          body: `<p style="margin:0 0 12px">Hi ${escapeHtml(first_name)}, welcome to Personnelq.</p><p style="margin:0">Please confirm this address so we know it is yours.</p>`,
+          body: `<p style="margin:0 0 12px">Hi ${escapeHtml(first_name)}, welcome to PersonnelQ.</p><p style="margin:0">Please confirm this address so we know it is yours.</p>`,
           button: { label: 'Confirm my email', href: link },
           note: 'The link works for 24 hours. If you didn’t create an account, you can ignore this email.',
         }),

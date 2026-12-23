@@ -4,7 +4,7 @@ import { ButtonLink } from '@/components/ui/button';
 const links = [
   { href: '#classes', label: 'Your class' },
   { href: '#how-it-works', label: 'How it works' },
-  { href: '#plans', label: 'Free vs full' },
+  { href: '#plans', label: 'Free vs Full' },
 ];
 
 export function SiteHeader({ showNav = true }: { showNav?: boolean }) {
