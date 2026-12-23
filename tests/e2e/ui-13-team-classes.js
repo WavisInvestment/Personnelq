@@ -83,7 +83,7 @@ const waitText = (p, needle) => p.waitForFunction((n) => document.body.innerText
   await p.goto(`${WEB}/company?tab=people`, { waitUntil: 'domcontentloaded', timeout: LONG });
   await waitText(p, 'Eve Okafor');
   t = await body(p);
-  check('the People tab shows each person’s class under their name', /CL-0[1-8]/.test(t));
+  check('the People tab shows each person’s class under their name', /The (Pathfinder|Architect|Anchor|Spark|Steward|Observer|Catalyst|Empath)/.test(t));
   const filterIndex = await p.$$eval('select', (ss) => [...ss].findIndex((x) => [...x.options].some((o) => o.textContent === 'Everyone')));
   const filter = (await p.$$('select'))[filterIndex];
   await filter.select(await filter.$eval('option:nth-child(2)', (o) => o.value));

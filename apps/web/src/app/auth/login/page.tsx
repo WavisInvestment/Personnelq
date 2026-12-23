@@ -72,10 +72,10 @@ export default function LoginPage() {
   return (
     <AuthShell
       title={invited ? `Sign in to join ${invited.info.organization_name}` : 'Welcome back'}
-      subtitle={invited ? 'Use the account for the email address your invitation was sent to.' : 'Sign in to pick up where you left off.'}
+      subtitle={invited ? 'Use the account for the email address your invitation was sent to.' : 'Pick up where your discovery left off.'}
       footer={
         <>
-          New here?{' '}
+          New to Personnelq?{' '}
           <Link href={`/auth/signup${authQuery}`} className="font-medium text-brand-700 underline-offset-4 hover:underline">
             {invited ? 'Create your account' : 'Create an account'}
           </Link>

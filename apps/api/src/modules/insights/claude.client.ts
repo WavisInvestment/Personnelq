@@ -1,6 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { Injectable } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
+import { tracked } from "../../common/health/health";
 import { DEFAULT_CLAUDE_MODEL, claudeApiKey } from "./claude-config";
 
 export class ClaudeUnavailableError extends Error {
@@ -38,12 +39,14 @@ export class ClaudeClient {
       maxRetries: 1,
     });
 
-    const response = await client.messages.create({
-      model: this.model,
-      max_tokens: maxTokens,
-      system,
-      messages: [{ role: "user", content: user }],
-    });
+    const response = await tracked("insights", () =>
+      client.messages.create({
+        model: this.model,
+        max_tokens: maxTokens,
+        system,
+        messages: [{ role: "user", content: user }],
+      }),
+    );
 
     return response.content
       .filter(

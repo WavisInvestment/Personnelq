@@ -61,7 +61,7 @@ function VerifyBanner() {
   return (
     <div className="mx-auto w-full max-w-6xl px-5 pt-6 sm:px-8">
       <Alert tone="info">
-        <span className="font-medium text-ink">Confirm your email address.</span> We sent a link to {pending}. Until you confirm it you can take the snapshot and the assessment, but you can’t pay, invite people or join a company.{' '}
+        <span className="font-medium text-ink">Confirm your email address.</span> We sent a link to {pending}. Until you confirm it you can take the Free Preview and the Full Assessment, but you can’t pay, invite people or join a company.{' '}
         {state === 'sent' ? (
           <span className="font-medium text-brand-700">A new link is on its way.</span>
         ) : state === 'failed' ? (

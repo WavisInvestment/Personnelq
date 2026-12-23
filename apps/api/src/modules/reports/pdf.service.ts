@@ -2,6 +2,7 @@ import { Injectable, Logger, OnModuleDestroy } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { existsSync } from 'fs';
 import puppeteer, { Browser } from 'puppeteer';
+import { health } from '../../common/health/health';
 
 export class PdfUnavailableError extends Error {
   constructor(message = 'No browser is available to render PDFs') {
@@ -117,8 +118,10 @@ export class PdfService implements OnModuleDestroy {
         margin: { top: '16mm', bottom: '18mm', left: '15mm', right: '15mm' },
         timeout: RENDER_TIMEOUT_MS,
       });
+      health.success('pdf');
       return Buffer.from(pdf);
     } catch (err) {
+      health.failure('pdf', err);
       if (err instanceof PdfUnavailableError) throw err;
       this.logger.error(`PDF rendering failed: ${(err as Error).message}`);
       throw err;

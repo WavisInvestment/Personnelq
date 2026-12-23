@@ -251,7 +251,7 @@ describe('BadgesService', () => {
       prisma.shareableBadge.update.mockResolvedValue({});
       prisma.shareableBadge.findFirst.mockResolvedValue(publicRow());
       const shown = await service.publicView('T'.repeat(43));
-      expect(shown.profile_class).toMatchObject({ name: expect.stringMatching(/^CL-0[1-8]$/) });
+      expect(shown.profile_class).toMatchObject({ key: expect.stringMatching(/^CL-0[1-8]$/), name: expect.stringMatching(/^The [A-Z][a-z]+$/) });
       expect(shown.profile_class!.pairs_with).toHaveLength(3);
       expect(shown.tier).toMatchObject({ key: 'insight' });
 

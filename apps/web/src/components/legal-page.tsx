@@ -24,12 +24,20 @@ export function LegalPage({ title, updated, intro, children }: { title: string; 
   );
 }
 
-export function ContactLine() {
-  return CONTACT_EMAIL ? (
-    <p>
-      Questions, or want something changed or deleted? Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
-    </p>
-  ) : (
-    <p>Questions, or want something changed or deleted? Reply to any email we have sent you, or ask the company that invited you to contact us.</p>
+/** How to reach us about the page's topic. Names the contact address when one is set. */
+export function ContactLine({ topic }: { topic: string }) {
+  return (
+    <>
+      <p>
+        If you have questions about {topic}, need help with your account or your information, or would like to request a change or deletion, you can reply to any email you have received from Personnelq
+        {CONTACT_EMAIL ? (
+          <>
+            {' '}or write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+          </>
+        ) : null}
+        .
+      </p>
+      <p>If you joined through an organisation, you may also contact the organisation that invited you and ask them to reach out to Personnelq on your behalf.</p>
+    </>
   );
 }

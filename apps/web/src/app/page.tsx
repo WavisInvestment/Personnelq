@@ -6,40 +6,40 @@ import { ButtonLink } from "@/components/ui/button";
 import { CLASS_LIST } from "@/lib/classes";
 import { TRAITS } from "@/lib/traits";
 
-const CTA = "Start free snapshot";
+const CTA = "Start Free Preview";
+const FULL_CTA = "Take Full Assessment";
 
 const steps = [
   {
     title: "Discover",
-    desc: "Take the free 10-question snapshot. In about five minutes you get a short written analysis and your first class.",
+    desc: "Start with the free 10-question personality preview. In approximately five minutes, you can receive an initial personality class and a short written overview of your responses.",
   },
   {
     title: "Understand",
-    desc: "Go deeper with the 50-question assessment: your full class and an AI-written reading of your results.",
+    desc: "If you would like a fuller picture, continue with the 50-question assessment. It is designed to provide a more detailed result and a broader written exploration of your responses.",
   },
   {
     title: "Share",
-    desc: "Create a badge and choose exactly which parts of your profile people can see.",
+    desc: "Where the personality badge feature is available, you can choose what profile information to share. Take a moment to review your sharing settings before making your badge or results visible to others.",
   },
   {
     title: "Connect",
-    desc: "See which classes you pair well with, and how your style fits the people you work and live with.",
+    desc: "Use what you learn as a starting point for reflection. Consider how your tendencies may influence communication, collaboration and relationships and stay curious about the different ways other people approach the world.",
   },
 ];
 
 const fullFeatures = [
-  "50 questions, about 20 minutes",
-  "Your full personality class, with who it pairs well with and a tier that grows as you do",
-  "Written insights on communication, leadership, working style, relationships, strengths and blind spots",
-  "A shareable badge with privacy controls you set",
-  "Every result is kept, so you can see how you change over time",
+  "50 questions",
+  "Approximately 20 minutes",
+  "Fuller personality result",
+  "More detailed written insights",
 ];
 
 const freeFeatures = [
-  "10 questions, about 5 minutes",
-  "A short written analysis of your personality",
-  "Your first personality class and who it pairs well with",
-  "No payment details needed",
+  "10 questions",
+  "Approximately 5 minutes",
+  "Initial personality class",
+  "Short written overview",
 ];
 
 const CLASS_INDENT = [0, 22, 6, 30, 12, 26, 4, 18];
@@ -110,13 +110,14 @@ export default function Home() {
         <section className="mx-auto grid max-w-6xl items-start gap-14 px-5 pb-24 pt-14 sm:px-8 lg:grid-cols-[1.45fr_0.8fr] lg:gap-10 lg:pb-32 lg:pt-20">
           <div className="animate-fade-up lg:pt-10">
             <h1 className="max-w-[16ch] font-display text-[2.9rem] font-extrabold leading-[0.98] tracking-[-0.045em] sm:text-6xl lg:text-[4.6rem]">
-              Understand your personality. Share it your way.
+              Understand yourself. Understand others. Grow together.
             </h1>
 
             <p className="mt-7 max-w-md text-[1.05rem] leading-[1.7] text-ink-soft">
-              A science-based personality assessment that places you in a class,
-              shows who you pair well with, and gives you a badge that shows
-              only what you choose.
+              Personnelq is a personality discovery platform that helps
+              individuals explore their natural tendencies and gives people a
+              shared language for understanding differences in how they think,
+              communicate, relate and work.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-4">
@@ -142,11 +143,12 @@ export default function Home() {
           <div className="mx-auto grid max-w-6xl gap-12 px-5 pb-24 pt-20 sm:px-8 lg:grid-cols-[2fr_3fr] lg:gap-24">
             <div className="reveal relative lg:sticky lg:top-28 lg:self-start">
               <h2 className="font-display text-[2.6rem] font-extrabold leading-[1.02] tracking-[-0.04em]">
-                Eight personality classes, none better than another
+                Eight ways of seeing the world. One place to start understanding them.
               </h2>
               <p className="mt-5 max-w-[40ch] text-[1.05rem] leading-[1.75] text-ink-soft">
-                Each class is a different way of being at your best, and each has
-                others it tends to work well with.
+                Each personality class offers a different perspective on how we
+                think, communicate and connect. Understanding these differences
+                can help us appreciate our strengths and work better with others.
               </p>
             </div>
 
@@ -162,11 +164,14 @@ export default function Home() {
                 >
                   <ClassEmblem name={c.key} className="h-16 w-16 shrink-0" />
                   <div>
+                    <p className="text-xs font-semibold tracking-wide text-ink-muted">
+                      {c.key}
+                    </p>
                     <h3 className="font-display text-[1.35rem] font-bold leading-tight tracking-[-0.03em]">
                       {c.name}
                     </h3>
                     <p className="mt-1 text-[16px] leading-snug text-ink-soft">
-                      {c.tagline}
+                      {c.summary}
                     </p>
                   </div>
                 </li>
@@ -181,7 +186,7 @@ export default function Home() {
           className="mx-auto max-w-6xl scroll-mt-16 px-5 py-24 sm:px-8"
         >
           <h2 className="reveal max-w-2xl font-display text-[2.6rem] font-extrabold leading-[1.02] tracking-[-0.04em]">
-            Four steps from a free snapshot to a badge you control
+            Four steps to understand yourself, understand others and grow together
           </h2>
 
           <ol className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
@@ -212,12 +217,12 @@ export default function Home() {
         <section id="plans" className="scroll-mt-16 bg-paper-soft">
           <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8">
             <h2 className="reveal max-w-2xl font-display text-[2.6rem] font-extrabold leading-[1.02] tracking-[-0.04em]">
-              A free 10-question snapshot, or the full 50-question assessment
+              Free vs full
             </h2>
 
             <div className="mt-14 grid items-start gap-10 lg:grid-cols-[2fr_3fr]">
               <article className="reveal flex flex-col border-t-2 border-ink pt-7 lg:mt-12">
-                <h3 className="text-lg font-semibold text-ink-soft">Free snapshot</h3>
+                <h3 className="text-lg font-semibold text-ink-soft">Personality Preview</h3>
                 <p className="mt-1 font-display text-5xl font-extrabold tracking-[-0.04em]">
                   Free
                 </p>
@@ -282,7 +287,7 @@ export default function Home() {
                     size="lg"
                     className="w-full"
                   >
-                    {CTA}
+                    {FULL_CTA}
                   </ButtonLink>
                   <p className="mt-3 text-center text-[14px] text-brand-200">
                     Pricing will be announced before launch.
@@ -298,10 +303,10 @@ export default function Home() {
           <div className="reveal flex flex-col items-start justify-between gap-10 md:flex-row md:items-end">
             <div className="max-w-2xl">
               <h2 className="font-display text-[2.8rem] font-extrabold leading-[1] tracking-[-0.045em] sm:text-6xl">
-                Take the free snapshot: ten questions, five minutes
+                Take the free Personality Preview: ten questions, five minutes
               </h2>
               <p className="mt-8 max-w-md text-[1.05rem] leading-[1.7] text-ink-soft">
-                You get a short written analysis and your first personality class.
+                You receive an initial personality class and a short written overview of your responses.
               </p>
             </div>
             <ButtonLink href="/auth/signup" size="lg" className="h-14 shrink-0 px-9 text-lg shadow-lift">

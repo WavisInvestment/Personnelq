@@ -2,9 +2,9 @@ import * as React from 'react';
 import { Logo } from '@/components/logo';
 
 const highlights = [
-  'A free snapshot in about five minutes',
-  'Plain-language insights across work, communication and relationships',
-  'You decide exactly what your badge shows',
+  'Start with a free Personality Preview in just five minutes.',
+  'Get clear, easy-to-understand insights into how you work, communicate and connect with others.',
+  'Choose what your personality badge reveals and who gets to see it.',
 ];
 
 export function AuthShell({
@@ -20,13 +20,13 @@ export function AuthShell({
 }) {
   return (
     <div className="grid min-h-[100dvh] lg:grid-cols-[5fr_6fr]">
-      <aside className="relative hidden flex-col justify-between overflow-hidden bg-brand-950 p-12 text-white lg:flex">
+      <aside className="relative hidden flex-col justify-around overflow-hidden bg-brand-950 p-12 text-white lg:flex">
 
         <Logo tone="light" className="relative" />
 
         <div className="relative">
           <h2 className="font-display text-[2.7rem] font-extrabold leading-[1.02] tracking-[-0.04em] text-white">
-            Understand how you&rsquo;re <em className="text-accent-400">wired</em>.
+            Understand yourself. Understand others. <em className="text-accent-400">Grow together.</em>
           </h2>
           <ul className="mt-6 space-y-3">
             {highlights.map((item) => (
@@ -40,10 +40,6 @@ export function AuthShell({
             ))}
           </ul>
         </div>
-
-        <p className="relative text-sm text-brand-300/80">
-          Built on decades of research in personality science.
-        </p>
       </aside>
 
       <main id="main" className="flex flex-col px-5 py-8 sm:px-10">
