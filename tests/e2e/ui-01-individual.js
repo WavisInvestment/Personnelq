@@ -151,7 +151,7 @@ async function login(page, user, first = 'Test', last = 'User') {
   await pub.goto(link.replace('localhost:3100', 'localhost:3100'), { waitUntil: 'domcontentloaded', timeout: LONG });
   await waitText(pub, 'Ada');
   t = await body(pub);
-  check('public badge: anyone (no login) sees the name and the class, and no trait scores', /Ada/.test(t) && /CL-0[1-8]/.test(t) && !['Curiosity', 'Discipline', 'Energy', 'Warmth', 'Sensitivity'].some((x) => t.includes(x)) && !/\/100/.test(t));
+  check('public badge: anyone (no login) sees the name and the class, and no trait scores', /Ada/.test(t) && /The (Pathfinder|Architect|Anchor|Spark|Steward|Observer|Catalyst|Empath)/.test(t) && !['Curiosity', 'Discipline', 'Energy', 'Warmth', 'Sensitivity'].some((x) => t.includes(x)) && !/\/100/.test(t));
   check('public badge: shows no email, no insights, no account details', !t.includes(ada.email) && !/How you lead/.test(t));
   check('public badge: marked noindex', (await pub.$eval('meta[name=robots]', (m) => m.content).catch(() => '')).includes('noindex'));
   await pub.screenshot({ path: path.join(OUT, '8-public-badge.png'), fullPage: true });

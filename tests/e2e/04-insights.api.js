@@ -27,7 +27,7 @@ const fullResult = async (user, full) => { await grantPaid(user, full.id); retur
     const preview = await insights(a.token, snapResult.id);
     check('the free snapshot gets a short analysis: three sections only, no dimension-by-dimension breakdown', preview.status === 200 && Object.keys(preview.body.insights).join() === 'personality,strengths,recommendations');
     const snapSent = (await fake('claude', '/__control/calls')).last.body;
-    check('...written from a prompt that never names the framework, and carries the class', !/Big Five|OCEAN/i.test(JSON.stringify(snapSent).replace(/never use the words[^.]*\./gi, '')) && /profile class is "CL-0[1-8]"/.test(snapSent.messages[0].content));
+    check('...written from a prompt that never names the framework, and carries the class', !/Big Five|OCEAN/i.test(JSON.stringify(snapSent).replace(/never use the words[^.]*\./gi, '')) && /profile class is "The [A-Z][a-z]+"/.test(snapSent.messages[0].content));
     check('...and asking again returns the same analysis without another call', (await insights(a.token, snapResult.id)).status === 200 && (await claudeCalls()) === 1);
     await fake('claude', '/__control/reset', 'POST');
 

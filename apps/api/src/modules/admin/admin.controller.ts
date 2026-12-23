@@ -5,6 +5,7 @@ import { PermissionsGuard } from '../../common/guards/permissions.guard';
 import { JwtAuthGuard } from '../auth/guards/jwt.guard';
 import { AdminService } from './admin.service';
 import { StaffActionsService } from './staff-actions.service';
+import { SystemStatusService } from './system-status.service';
 import { ReasonDto } from './dto/staff-action.dto';
 import {
   AuditLogQueryDto,
@@ -19,12 +20,19 @@ export class AdminController {
   constructor(
     private adminService: AdminService,
     private actions: StaffActionsService,
+    private status: SystemStatusService,
   ) {}
 
   @Get('overview')
   @RequirePermissions('view:platform_overview')
   overview() {
     return this.adminService.overview();
+  }
+
+  @Get('system-status')
+  @RequirePermissions('view:platform_overview')
+  systemStatus() {
+    return this.status.report();
   }
 
   @Get('organizations')

@@ -96,5 +96,13 @@ const staffRole = (key) => prisma.role.findFirstOrThrow({ where: { scope: 'platf
   await prisma.payment.deleteMany({ where: { provider_reference: { startsWith: 'w5-grant-adm' } } });
   await prisma.user.deleteMany({ where: { id: gone.id } });
   void cleanup;
+  // ================================================================== system status
+  const st = await call('GET', '/admin/system-status', boss.token);
+  const keys = (st.body.features ?? []).map((f) => f.key).join();
+  check('system status: staff see every feature with a status and a reason', st.status === 200 && keys === 'database,assessments,payments,insights,email,pdf,badges,organizations,jobs' && st.body.features.every((f) => f.status && f.summary && f.details.length), keys);
+  check('system status: the database and assessments are working here', ['database', 'assessments'].every((k) => st.body.features.find((f) => f.key === k).status === 'operational'), JSON.stringify(st.body.features?.slice(0, 2).map((f) => [f.key, f.status, f.summary])));
+  check('system status: the ending sentence never includes a secret', !/sk-ant|re_[A-Za-z0-9]{8}|sk_(test|live)_/.test(st.text));
+  check('system status: people outside platform staff are refused', (await call('GET', '/admin/system-status', ada.token)).status === 403 && (await call('GET', '/admin/system-status', null)).status === 401);
+
   await finish();
 })().catch(async (e) => { console.error('SCRIPT ERROR', e); try { await cleanup(); } catch {} process.exit(2); });

@@ -21,7 +21,9 @@ export function ClassCard({ profile, tier, early = false }: { profile: ProfileCl
     <section aria-labelledby="class-heading" className="grid gap-8 lg:grid-cols-[auto_1fr] lg:gap-12">
       <ClassEmblem name={profile.key as ClassKey} className="h-28 w-28 sm:h-36 sm:w-36" />
       <div>
-        <p className="text-sm font-medium text-ink-muted">{early ? 'Your class, from a first look' : 'Your personality class'}</p>
+        <p className="text-sm font-medium text-ink-muted">
+          {early ? 'Your class, from a first look' : 'Your personality class'} · {profile.key}
+        </p>
         <h2 id="class-heading" className="mt-1 font-display text-[2.4rem] font-extrabold leading-[1] tracking-[-0.045em] sm:text-5xl">
           {profile.name}
         </h2>

@@ -32,7 +32,7 @@ export function SiteHeader({ showNav = true }: { showNav?: boolean }) {
             Sign in
           </ButtonLink>
           <ButtonLink href="/auth/signup" size="sm">
-            <span className="hidden min-[430px]:inline">Start free snapshot</span>
+            <span className="hidden min-[430px]:inline">Start Free Preview</span>
             <span className="min-[430px]:hidden">Start free</span>
           </ButtonLink>
         </div>

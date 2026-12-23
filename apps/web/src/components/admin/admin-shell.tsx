@@ -3,7 +3,7 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { Buildings, CreditCard, CurrencyCircleDollar, ListBullets, ShieldCheck, SquaresFour, User } from '@phosphor-icons/react';
+import { Buildings, CreditCard, CurrencyCircleDollar, ListBullets, Pulse, ShieldCheck, SquaresFour, User } from '@phosphor-icons/react';
 import { Logo } from '@/components/logo';
 import { Button } from '@/components/ui/button';
 import { logout } from '@/lib/logout';
@@ -22,6 +22,11 @@ const nav = [
   {
     href: '/admin',
     label: 'Overview',
+    permission: 'view:platform_overview',
+  },
+  {
+    href: '/admin/system',
+    label: 'System status',
     permission: 'view:platform_overview',
   },
   {
@@ -58,6 +63,7 @@ const nav = [
 
 const NAV_ICONS = {
   '/admin': SquaresFour,
+  '/admin/system': Pulse,
   '/admin/companies': Buildings,
   '/admin/individuals': User,
   '/admin/subscriptions': CreditCard,

@@ -57,6 +57,15 @@ const role = (key) => prisma.role.findFirstOrThrow({ where: { scope: 'organizati
   check('the admin menu still has Sign out', /Sign out/.test(await body(shell)));
   await shell.close();
 
+  // ---- system status
+  const sys = await open('/admin/system');
+  await waitText(sys, 'Background jobs');
+  const st = await body(sys);
+  check('system status: lists every feature with a plain-words state', ['Database and API', 'Assessments', 'Payments', 'AI insights', 'Email', 'PDF reports', 'Badges and sharing', 'Companies and invitations', 'Background jobs'].every((x) => st.includes(x)) && /Working|Ready, not used yet|Switched off|Needs attention|Not working/.test(st), st.replace(/\s+/g, ' ').slice(0, 200));
+  check('system status: has a refresh button and the recent errors section', /Refresh/.test(st) && /Recent errors/.test(st));
+  check('system status: the admin menu links to it', !!(await sys.$('a[href="/admin/system"]')));
+  await sys.close();
+
   // ---- from the individuals list to one person
   let p = await open('/admin/individuals');
   await waitText(p, 'Ada Okafor');

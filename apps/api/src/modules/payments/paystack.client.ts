@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import axios, { AxiosInstance } from 'axios';
 import { createHmac, timingSafeEqual } from 'crypto';
 import { BillingConfigService } from '../../common/billing/billing-config.service';
+import { health } from '../../common/health/health';
 
 export class PaystackError extends Error {
   constructor(
@@ -65,11 +66,15 @@ export class PaystackClient {
 
     try {
       const { data } = await run(this.client(), { Authorization: `Bearer ${secret}` });
+      health.success('payments');
       if (!data?.status) throw new PaystackError(data?.message || 'Paystack rejected the request');
       return data.data as T;
     } catch (err) {
       if (err instanceof PaystackError) throw err;
       if (axios.isAxiosError(err)) {
+        // A 4xx means Paystack answered (our request was refused): only silence or a 5xx counts as the provider being down.
+        if (!err.response || err.response.status >= 500) health.failure('payments', err.message);
+        else health.success('payments');
         throw new PaystackError(err.response?.data?.message || err.message, err.response?.status);
       }
       throw err;

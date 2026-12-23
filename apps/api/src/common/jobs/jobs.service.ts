@@ -2,6 +2,7 @@ import { Injectable, Logger, OnApplicationBootstrap, OnApplicationShutdown } fro
 import { ConfigService } from '@nestjs/config';
 import { PrismaService } from '../../database/prisma.service';
 import { BillingConfigService } from '../billing/billing-config.service';
+import { health } from '../health/health';
 import { MailService } from '../mail/mail.service';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -65,6 +66,9 @@ export class JobsService implements OnApplicationBootstrap, OnApplicationShutdow
       }
     }
     this.logger.log(`Jobs: ${JSON.stringify(report)}`);
+    const failed = Object.entries(report).filter(([, v]) => v === 'failed').map(([k]) => k);
+    if (failed.length) health.failure('jobs', `Failed: ${failed.join(', ')}`);
+    else health.success('jobs');
     return report;
   }
 

@@ -30,7 +30,7 @@ const { prisma, call, check, makeUser, assessments, takeAssessment, finish } = r
 
   const out = await call('GET', `${O}/classes`, admin.token);
   check('an administrator sees all eight classes, with the people who are in each', out.status === 200 && out.body.classes.length === 8 && out.body.classified === 2, out.text.slice(0, 150));
-  const named = out.body.classes.flatMap((c) => c.members.map((m) => `${m.name}:${c.name}`));
+  const named = out.body.classes.flatMap((c) => c.members.map((m) => `${m.name}:${c.key}`));
   check('Eve and Tunde are each in a class, Nia (not finished) is listed separately', named.some((n) => /^Eve Okafor:CL-0[1-8]$/.test(n)) && named.some((n) => /^Tunde Bello:CL-0[1-8]$/.test(n)) && out.body.not_classified.some((m) => m.name === 'Nia Waiting') && !out.body.not_classified.some((m) => /Eve|Tunde/.test(m.name)), JSON.stringify(named));
   check('each class carries who it pairs well with', out.body.classes.every((c) => c.pairs_with.length === 3 && c.strengths.length === 3));
   check('it reports the team’s shape: most common class and the classes nobody has', out.body.balance.most_common?.count >= 1 && out.body.balance.missing.length >= 5);
@@ -47,7 +47,7 @@ const { prisma, call, check, makeUser, assessments, takeAssessment, finish } = r
   check('...HR can use it, an employee and an outsider cannot (403), and a bad seed is ignored', (await call('GET', `${O}/classes/matches`, hr.token)).status === 200 && (await call('GET', `${O}/classes/matches`, e1.token)).status === 403 && (await call('GET', `${O}/classes/matches`, outsider.token)).status === 403 && (await call('GET', `${O}/classes/matches?seed=abc`, admin.token)).status === 200);
 
   const members = (await call('GET', `${O}/members`, admin.token)).body.data;
-  check('the people list carries each person’s class, and null for someone who has not finished', /^CL-0[1-8]$/.test(members.find((m) => m.name === 'Eve Okafor').profile_class?.name) && members.find((m) => m.name === 'Nia Waiting').profile_class === null);
+  check('the people list carries each person’s class, and null for someone who has not finished', /^CL-0[1-8]$/.test(members.find((m) => m.name === 'Eve Okafor').profile_class?.key) && members.find((m) => m.name === 'Nia Waiting').profile_class === null);
 
   const csv = await fetch(`http://localhost:3101/api/v1${O}/export/results.csv`, { headers: { Authorization: `Bearer ${admin.token}` } }).then((r) => r.text());
   check('the CSV export has a Personality class column with the class for each finisher', /Personality class/.test(csv.split('\n')[0]) && /,CL-0[1-8]\s*$/m.test(csv));

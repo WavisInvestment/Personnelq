@@ -1,12 +1,12 @@
 import { Trait } from '../catalog/ocean-items';
 
 /*
- * Personality classes: eight profiles, each with a code (CL-01 to CL-08). A person is placed in the class whose typical shape is closest to their
+ * Personality classes: eight profiles, each with a code (CL-01 to CL-08) and a name (The Pathfinder, The Architect, ...). A person is placed in the class whose typical shape is closest to their
  * five scores. Classes describe a style, never a rank: none is "higher" than another, and each has other classes it
  * tends to work well with. Tiers are a separate thing: a progress step for how much of the product someone has used.
  */
 
-/** A class is known by its code, CL-01 to CL-08: the same code is used in the API, the data and what people see. */
+/** A class is identified by its code, CL-01 to CL-08, in the API and the data; people see the code with the class name. */
 export type ClassKey = 'CL-01' | 'CL-02' | 'CL-03' | 'CL-04' | 'CL-05' | 'CL-06' | 'CL-07' | 'CL-08';
 
 export interface PersonalityClass {
@@ -27,7 +27,7 @@ export interface PersonalityClass {
 export const CLASSES: PersonalityClass[] = [
   {
     key: 'CL-01',
-    name: 'CL-01',
+    name: 'The Pathfinder',
     tagline: 'Curious, energetic, first through the door.',
     description: 'You go looking for new ground and bring people with you. Ideas, travel and change feed you more than routine does.',
     strengths: ['Spots possibilities early', 'Brings energy to a new start', 'Comfortable with uncertainty'],
@@ -38,7 +38,7 @@ export const CLASSES: PersonalityClass[] = [
   },
   {
     key: 'CL-02',
-    name: 'CL-02',
+    name: 'The Architect',
     tagline: 'Plans the system, then builds it well.',
     description: 'You like understanding how things fit together and doing them properly. You think before you commit, and you finish what you design.',
     strengths: ['Thinks problems through end to end', 'Reliable standards of quality', 'Calm focus on hard problems'],
@@ -49,7 +49,7 @@ export const CLASSES: PersonalityClass[] = [
   },
   {
     key: 'CL-03',
-    name: 'CL-03',
+    name: 'The Anchor',
     tagline: 'Steady hands, warm heart, a team’s centre.',
     description: 'You are dependable and kind, the person others lean on when things get hard. You keep promises and keep your head.',
     strengths: ['Consistent under pressure', 'Builds trust quickly', 'Keeps a group organised and calm'],
@@ -60,7 +60,7 @@ export const CLASSES: PersonalityClass[] = [
   },
   {
     key: 'CL-04',
-    name: 'CL-04',
+    name: 'The Spark',
     tagline: 'Lights up a room and a project.',
     description: 'You are lively, generous and quick to connect. You turn a quiet room into a conversation and an idea into a plan people want to join.',
     strengths: ['Easy, warm communication', 'Raises the mood of a team', 'Moves fast from idea to action'],
@@ -71,7 +71,7 @@ export const CLASSES: PersonalityClass[] = [
   },
   {
     key: 'CL-05',
-    name: 'CL-05',
+    name: 'The Steward',
     tagline: 'Looks after people and the way things are done.',
     description: 'You care about doing right by others and keep things running with quiet consistency. Fairness and good habits matter to you.',
     strengths: ['Thoughtful about other people’s needs', 'Dependable routines', 'Patient with detail and process'],
@@ -82,9 +82,9 @@ export const CLASSES: PersonalityClass[] = [
   },
   {
     key: 'CL-06',
-    name: 'CL-06',
+    name: 'The Observer',
     tagline: 'Sees what others miss.',
-    description: 'You watch, listen and think before you speak. Your insight is deep and your judgement considered, and you prefer substance to noise.',
+    description: 'You observe, reflect and consider before speaking. You value depth, thoughtful judgement and meaningful conversations over unnecessary noise.',
     strengths: ['Notices detail and patterns', 'Independent, thoughtful judgement', 'Listens well one to one'],
     watch: 'Good ideas can stay in your head. Sharing a rough version early often pays off.',
     pairs_note: 'Does best next to people who draw you out and give you space to think.',
@@ -93,7 +93,7 @@ export const CLASSES: PersonalityClass[] = [
   },
   {
     key: 'CL-07',
-    name: 'CL-07',
+    name: 'The Catalyst',
     tagline: 'Drives results and gets things moving.',
     description: 'You are direct, focused and at your best when there is a target. You make decisions, set the pace and hold yourself to a high bar.',
     strengths: ['Decisive under pressure', 'Clear about goals and standards', 'Energises action'],
@@ -104,7 +104,7 @@ export const CLASSES: PersonalityClass[] = [
   },
   {
     key: 'CL-08',
-    name: 'CL-08',
+    name: 'The Empath',
     tagline: 'Reads the room and cares how it feels.',
     description: 'You pick up on how people are really doing and respond with real care. You feel things deeply, which makes you perceptive and trusted.',
     strengths: ['Understands people quickly', 'Creates safety for honest talk', 'Imaginative and perceptive'],

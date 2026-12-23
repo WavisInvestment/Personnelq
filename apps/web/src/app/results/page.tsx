@@ -83,10 +83,10 @@ function ResultsFlow() {
         <div className="py-10 text-center border-t border-line">
           <h2 className="font-display text-2xl font-medium">No results yet</h2>
           <p className="mx-auto mt-2 max-w-md text-ink-muted">
-            Take the free snapshot to see your first profile. It takes about five minutes.
+            Take the Free Preview to see your first profile. It takes about five minutes.
           </p>
           <ButtonLink href="/assessments/snapshot" size="lg" className="mt-6">
-            Start the free snapshot
+            Start Free Preview
           </ButtonLink>
         </div>
       )}

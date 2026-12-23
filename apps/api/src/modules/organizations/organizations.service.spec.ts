@@ -270,7 +270,7 @@ describe('team data', () => {
     prisma.organizationMember.findMany.mockResolvedValue([memberRow('a'), memberRow('b')]);
     prisma.assessmentResult.findMany.mockResolvedValue([resultRow('r1', 'a', 85)]);
     const { data } = await service.members('u', ORG);
-    expect(data[0].profile_class).toMatchObject({ name: expect.stringMatching(/^CL-0[1-8]$/) });
+    expect(data[0].profile_class).toMatchObject({ key: expect.stringMatching(/^CL-0[1-8]$/), name: expect.stringMatching(/^The [A-Z][a-z]+$/) });
     expect(data[1].profile_class).toBeNull();
 
     const { service: denied } = setup([]);
